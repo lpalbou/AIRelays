@@ -3,8 +3,8 @@
 #
 #   curl -fsSL https://raw.githubusercontent.com/lpalbou/AIRelays/main/scripts/install-desktop.sh | bash
 #
-# macOS (Apple Silicon): copies AIRelays.app from the release DMG into
-#   /Applications (or ~/Applications when /Applications is not writable).
+# macOS (Apple Silicon and Intel): copies AIRelays.app from the release DMG
+#   for this Mac's processor into /Applications (or ~/Applications when /Applications is not writable).
 # Linux (x86_64): installs the release AppImage as ~/.local/bin/airelays-desktop
 #   and registers a launcher entry. No sudo on either platform.
 #
@@ -29,11 +29,17 @@ die() { printf 'error: %s\n' "$*" >&2; exit 1; }
 
 command -v curl >/dev/null || die "curl is required."
 
-case "$(uname -s)/$(uname -m)" in
+MACHINE="$(uname -m)"
+# A shell running under Rosetta reports x86_64 on an Apple Silicon Mac;
+# install the native build there.
+if [[ "$(uname -s)" == Darwin && "$(sysctl -n sysctl.proc_translated 2>/dev/null || true)" == 1 ]]; then
+  MACHINE=arm64
+fi
+
+case "$(uname -s)/$MACHINE" in
   Darwin/arm64) PLATFORM=macos; ASSET_SUFFIX='_aarch64.dmg' ;;
-  Darwin/*)
-    die "the desktop app is only built for Apple Silicon Macs. On Intel Macs, install the headless relay instead:
-  curl -fsSL https://raw.githubusercontent.com/$REPO/main/scripts/install-headless.sh | bash" ;;
+  Darwin/x86_64) PLATFORM=macos; ASSET_SUFFIX='_x64.dmg' ;;
+  Darwin/*) die "unsupported Mac processor $MACHINE." ;;
   Linux/x86_64) PLATFORM=linux; ASSET_SUFFIX='_amd64.AppImage' ;;
   Linux/*)
     die "the desktop app is only built for x86_64 Linux. Install the headless relay instead:
@@ -75,7 +81,13 @@ fi
 
 if [[ -n "$RELEASES" ]]; then
   read -r URL DIGEST < <(printf '%s' "$RELEASES" | find_asset) || true
-  [[ -n "${URL:-}" ]] || die "no $PLATFORM desktop installer found in ${TAG:-the recent releases}."
+  if [[ -z "${URL:-}" ]]; then
+    if [[ "$ASSET_SUFFIX" == '_x64.dmg' ]]; then
+      die "no Intel Mac desktop installer found in ${TAG:-the recent releases}. Intel builds start with 0.22.3; for older versions, install the headless relay:
+  curl -fsSL https://raw.githubusercontent.com/$REPO/main/scripts/install-headless.sh | bash"
+    fi
+    die "no $PLATFORM desktop installer found in ${TAG:-the recent releases}."
+  fi
 else
   # The API is unreachable or rate-limited (60 anonymous requests per hour
   # per IP). Release downloads are not rate-limited: resolve the newest tag

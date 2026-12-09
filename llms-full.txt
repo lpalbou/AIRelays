@@ -161,7 +161,7 @@ Or directly from PyPI:
 python -m pip install airelays
 ```
 
-Desktop app, one line, no sudo or admin; downloads the newest GitHub Release installer, verifies its SHA-256 digest, installs, and starts the app. macOS (Apple Silicon) installs `AIRelays.app` into `/Applications`; Linux (x86_64) installs the AppImage as `~/.local/bin/airelays-desktop` with a menu entry; Windows (x64) runs the NSIS setup silently for the current user:
+Desktop app, one line, no sudo or admin; downloads the newest GitHub Release installer, verifies its SHA-256 digest, installs, and starts the app. macOS (Apple Silicon and Intel) installs `AIRelays.app` into `/Applications`; Linux (x86_64) installs the AppImage as `~/.local/bin/airelays-desktop` with a menu entry; Windows (x64) runs the NSIS setup silently for the current user:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/lpalbou/AIRelays/main/scripts/install-desktop.sh | bash
@@ -171,7 +171,7 @@ curl -fsSL https://raw.githubusercontent.com/lpalbou/AIRelays/main/scripts/insta
 irm https://raw.githubusercontent.com/lpalbou/AIRelays/main/scripts/install-desktop.ps1 | iex
 ```
 
-Set `AIRELAYS_VERSION=X.Y.Z` to pin a release, `AIRELAYS_SHA256=<hex>` to require a specific installer digest, and `AIRELAYS_NO_LAUNCH=1` to skip starting the app. To update, use the dashboard's About page (Update button, from 0.19.0 on) or run the same command again. Desktop builds are not notarized or code-signed; see docs/troubleshooting.md "Desktop app install" for Gatekeeper, SmartScreen, and AppImage FUSE notes, and for Windows 0.18.0-and-earlier builds whose relay fails with `No module named 'threading'` (fixed in 0.19.0; reinstall). Intel Macs and non-x86_64 Linux use the headless installer.
+Set `AIRELAYS_VERSION=X.Y.Z` to pin a release, `AIRELAYS_SHA256=<hex>` to require a specific installer digest, and `AIRELAYS_NO_LAUNCH=1` to skip starting the app. To update, use the dashboard's About page (Update button, from 0.19.0 on) or run the same command again. Desktop builds are not notarized or code-signed; see docs/troubleshooting.md "Desktop app install" for Gatekeeper, SmartScreen, and AppImage FUSE notes, and for Windows 0.18.0-and-earlier builds whose relay fails with `No module named 'threading'` (fixed in 0.19.0; reinstall). Intel Mac desktop builds start with 0.22.3. Non-x86_64 Linux uses the headless installer.
 
 Desktop app details: a Tauri tray app under `desktop/` with a dashboard for relay start/stop, auth and network modes, OpenAI and Claude sign-in/sign-out, per-account usage bars, a models table with copy-ready ids and reference prices, live traffic with a request detail pane, and diagnostics. The tray icon shows connection state and pulses on request activity; the app can start at login, starts the relay when it opens, and restarts a crashed relay automatically. The About page shows the version, author (Laurent-Philippe Albou, PhD, contact@abstractframework.ai) and MIT license, links (docs, changelog, issues, source, license, disclaimer), checks GitHub Releases for a newer stable release, and updates in place: it closes the app, runs the one-line installer pinned to that release's version and published SHA-256, and reopens AIRelays (the current version reopens with the reason if the install fails; log at `~/.airelays/update/update.log`). In-place updates apply to copies installed by the one-line installers; others get the release page. Both installs share the same config (`~/.config/airelays`) and data (`~/.airelays`).
 

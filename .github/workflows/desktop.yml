@@ -84,6 +84,11 @@ jobs:
           - os: macos-latest
             platform: macos-arm64
             bundles: dmg
+          # Intel Macs: built natively so the embedded x86_64 Python runs
+          # during bundling and the smoke tests.
+          - os: macos-15-intel
+            platform: macos-x64
+            bundles: dmg
           - os: ubuntu-22.04
             platform: linux-x64
             bundles: appimage,deb
@@ -196,7 +201,7 @@ jobs:
           find installers -type f \( \
             -name '*.dmg' -o -name '*.exe' -o -name '*.AppImage' -o -name '*.deb' \
           \) -exec cp {} release-assets/ \;
-          test "$(find release-assets -maxdepth 1 -type f | wc -l | tr -d ' ')" -eq 4
+          test "$(find release-assets -maxdepth 1 -type f | wc -l | tr -d ' ')" -eq 5
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ needs.version-guard.outputs.version }}

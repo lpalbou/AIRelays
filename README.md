@@ -31,7 +31,7 @@ config (`~/.config/airelays`) and data (`~/.airelays`).
 
 ### Headless relay and CLI (macOS, Linux)
 
-For servers, SSH sessions, Intel Macs, or terminal-first workflows, install
+For servers, SSH sessions, or terminal-first workflows, install
 the `airelays` command with one line:
 
 ```bash
@@ -58,7 +58,7 @@ python -m pip install .
 
 ### Desktop app (GUI + system tray)
 
-macOS (Apple Silicon) and Linux (x86_64):
+macOS (Apple Silicon and Intel) and Linux (x86_64):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/lpalbou/AIRelays/main/scripts/install-desktop.sh | bash
@@ -585,7 +585,7 @@ Important toggles:
 ## For AI agents
 
 If you are an AI agent, you can register and use our agent skill
-[`airelays`](https://github.com/lpalbou/AIRelays/tree/v0.22.2/skills/airelays) to
+[`airelays`](https://github.com/lpalbou/AIRelays/tree/v0.22.3/skills/airelays) to
 become an expert on this package. Install it by copying the `skills/airelays/`
 folder of the version you use into your agent's skills directory (for example
 `~/.claude/skills` for Claude Code; see your agent's documentation for its
@@ -594,7 +594,7 @@ skills directory):
 ```bash
 SKILLS_DIR=~/.claude/skills
 tmp="$(mktemp -d)"
-git clone --depth 1 --branch v0.22.2 https://github.com/lpalbou/AIRelays.git "$tmp" \
+git clone --depth 1 --branch v0.22.3 https://github.com/lpalbou/AIRelays.git "$tmp" \
   && mkdir -p "$SKILLS_DIR" && cp -R "$tmp/skills/airelays" "$SKILLS_DIR/" \
   && echo "installed: $SKILLS_DIR/airelays"
 rm -rf "$tmp"

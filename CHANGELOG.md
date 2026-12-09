@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.22.3
+
+### Added
+
+- Desktop app for Intel Macs. Releases now include an `_x64.dmg` next to the
+  Apple Silicon one; `scripts/install-desktop.sh` picks the build for the
+  Mac's processor, and the in-app updater follows the same build.
+
 ## 0.22.2
 
 ### Fixed

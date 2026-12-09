@@ -3,7 +3,7 @@
 #
 #   curl -fsSL https://raw.githubusercontent.com/lpalbou/AIRelays/main/scripts/install-headless.sh | bash
 #
-# For servers, SSH sessions, Intel Macs, and terminal-first use on macOS or
+# For servers, SSH sessions, and terminal-first use on macOS or
 # Linux. No sudo. The relay is installed into its own isolated environment:
 #   1. with uv (`uv tool install`) when uv is available;
 #   2. otherwise into a virtualenv at ~/.local/share/airelays/venv when

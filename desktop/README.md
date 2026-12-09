@@ -10,7 +10,7 @@ The one-line installers download the newest release installer, verify its
 SHA-256 digest, and install it without sudo or admin rights:
 
 ```bash
-# macOS (Apple Silicon) and Linux (x86_64)
+# macOS (Apple Silicon and Intel) and Linux (x86_64)
 curl -fsSL https://raw.githubusercontent.com/lpalbou/AIRelays/main/scripts/install-desktop.sh | bash
 ```
 

@@ -42,6 +42,8 @@ fn asset_suffix() -> Option<&'static str> {
         Some("_x64-setup.exe")
     } else if cfg!(all(target_os = "macos", target_arch = "aarch64")) {
         Some("_aarch64.dmg")
+    } else if cfg!(all(target_os = "macos", target_arch = "x86_64")) {
+        Some("_x64.dmg")
     } else if cfg!(all(target_os = "linux", target_arch = "x86_64")) {
         Some("_amd64.AppImage")
     } else {

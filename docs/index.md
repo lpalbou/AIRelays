@@ -16,7 +16,7 @@ Install the headless relay and CLI (macOS, Linux):
 curl -fsSL https://raw.githubusercontent.com/lpalbou/AIRelays/main/scripts/install-headless.sh | bash
 ```
 
-Install the desktop tray app (macOS Apple Silicon, Linux x86_64):
+Install the desktop tray app (macOS Apple Silicon and Intel, Linux x86_64):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/lpalbou/AIRelays/main/scripts/install-desktop.sh | bash

@@ -33,9 +33,10 @@ macOS and Linux.
   Alternatively, open **System Settings → Privacy & Security** and choose
   **Open Anyway** for AIRelays.
 - The installer reports that no desktop installer exists for your system:
-  desktop builds cover Apple Silicon Macs, x86_64 Linux, and x64 Windows.
-  On other machines, including Intel Macs, use the headless installer
-  (`scripts/install-headless.sh`); it runs the same relay without the tray.
+  desktop builds cover Apple Silicon and Intel Macs, x86_64 Linux, and x64
+  Windows. Intel Mac builds start with 0.22.3. On other
+  machines, use the headless installer (`scripts/install-headless.sh`); it
+  runs the same relay without the tray.
 - Windows SmartScreen blocks the setup `.exe`: choose **More info** →
   **Run anyway**, or use the PowerShell installer.
 - Windows, AIRelays 0.18.0 and earlier: the relay shows **Failed** and the
